@@ -12,6 +12,7 @@ buttonGridSize.addEventListener('click', (event) => {
 })
 
 function createGrid(size) {
+    const container = document.querySelector("#container");
     for (let i = 0; i < size * size; i++) {
         const sqDiv = document.createElement("div");
         sqDiv.className = "grid-square";
@@ -19,13 +20,26 @@ function createGrid(size) {
         sqDiv.style.width = (100 / size) + "%";
         sqDiv.style.height = (100 / size) + "%";
         sqDiv.addEventListener("mouseenter", (event) => {
-            event.target.style.backgroundColor = "black";
+             let r = getRandomNum();
+            let g = getRandomNum();
+            let b = getRandomNum();
+            let rgb = `rgb(${r}, ${g}, ${b})`;
+            event.target.style.backgroundColor = rgb;
+            let currentOpacity = event.target.style.opacity;
+            if (currentOpacity === 0) {
+                event.target.style.opacity = 0.1;
+            } else {
+              event.target.style.opacity = Number(currentOpacity) + 0.1;
+            }
         })
     }
 
 }
 
-
+function getRandomNum() {
+    const randomNum = Math.floor(Math.random() * 256);
+    return randomNum;
+    }
 
 createGrid(16);
 
