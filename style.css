@@ -1,0 +1,14 @@
+#container {
+    display: flex;
+    flex-wrap: wrap;
+    height: 960px;
+    width: 960px;
+    border: black solid 5px;
+}
+
+.grid-square {
+    /* height: 6.25%;
+    width: 6.25%; */
+    border: gray solid 1px;
+    box-sizing: border-box;
+}
